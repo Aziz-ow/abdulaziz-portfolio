@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdulaziz Alowain - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', 'Arial Black', sans-serif;
+            background: #ffffff;
+            color: #000000;
+            overflow-x: hidden;
+        }
+
+        /* Cursor follower */
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: #FF3B30;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease;
+        }
+
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #FF3B30;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.3s ease;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: #ffffff;
+            border-bottom: 4px solid #000000;
+            transform: translateY(-100%);
+            animation: slideDown 0.6s ease forwards;
+        }
+
+        @keyframes slideDown {
+            to { transform: translateY(0); }
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeIn 0.6s ease 0.3s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links li {
+            opacity: 0;
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .nav-links li:nth-child(1) { animation-delay: 0.4s; }
+        .nav-links li:nth-child(2) { animation-delay: 0.5s; }
+        .nav-links li:nth-child(4) { animation-delay: 0.7s; }
+
+        .nav-links a {
+            color: #000000;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 4px;
+            background: #FF3B30;
+            transition: width 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 0 5%;
+            margin-top: 100px;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text {
+            position: relative;
+        }
+
+        .hero-label {
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 2rem;
+            color: #FF3B30;
+            opacity: 0;
+            animation: slideInLeft 0.8s ease 0.7s forwards;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 6rem;
+            font-weight: 900;
+            line-height: 0.9;
+            margin-bottom: 2rem;
+            letter-spacing: -4px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 .word {
+            display: inline-block;
+            opacity: 0;
+            animation: wordReveal 0.6s ease forwards;
+        }
+
+        .hero h1 .word:nth-child(1) { animation-delay: 0.8s; }
+        .hero h1 .word:nth-child(2) { animation-delay: 0.95s; }
+        .hero h1 .word:nth-child(3) { animation-delay: 1.1s; }
+        .hero h1 .word:nth-child(4) { animation-delay: 1.25s; }
+
+        @keyframes wordReveal {
+            from {
+                opacity: 0;
+                transform: translateY(50px) rotate(5deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+
+        .hero-highlight {
+            background: #000000;
+            color: #ffffff;
+            padding: 0.2rem 1rem;
+            display: inline-block;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 3rem;
+            font-weight: 400;
+            max-width: 500px;
+            opacity: 0;
+            animation: fadeIn 0.8s ease 1.4s forwards;
+        }
+
+        .hero-visual {
+            position: relative;
+            height: 600px;
+        }
+
+        .visual-block {
+            position: absolute;
+            border: 4px solid #000000;
+            background: #ffffff;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            opacity: 0;
+            animation: blockAppear 0.6s ease forwards;
+        }
+
+        @keyframes blockAppear {
+            from {
+                opacity: 0;
+                transform: scale(0) rotate(45deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .visual-block:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: 0;
+            left: 0;
+            background: #FF3B30;
+            animation-delay: 1.5s;
+        }
+
+        .visual-block:nth-child(2) {
+            width: 250px;
+            height: 250px;
+            bottom: 100px;
+            right: 50px;
+            z-index: 2;
+            animation-delay: 1.7s;
+        }
+
+        .visual-block:nth-child(3) {
+            width: 200px;
+            height: 200px;
+            top: 150px;
+            right: 0;
+            background: #000000;
+            animation-delay: 1.9s;
+        }
+
+        .visual-block:hover {
+            transform: translate(10px, -10px) rotate(-5deg);
+            box-shadow: -10px 10px 0 rgba(255, 59, 48, 0.3);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.5rem 3rem;
+            background: #000000;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 4px solid #000000;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeIn 0.8s ease 1.6s forwards;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: #FF3B30;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+            z-index: -1;
+        }
+
+        .cta-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .cta-button:hover {
+            color: #ffffff;
+            transform: translate(-4px, -4px);
+            box-shadow: 4px 4px 0 #FF3B30;
+        }
+
+        .cv-link {
+            display: block;
+            margin-top: 1.5rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #666666;
+            opacity: 0.7;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeIn 0.8s ease 1.8s forwards;
+        }
+
+        .cv-link:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 6rem 5%;
+            background: #000000;
+            color: #ffffff;
+            border-top: 4px solid #FF3B30;
+            border-bottom: 4px solid #FF3B30;
+            overflow: hidden;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease;
+        }
+
+        .stat-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #FF3B30;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover .stat-number {
+            transform: scale(1.2);
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        /* Projects Section */
+        .projects-section {
+            padding: 8rem 5%;
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+            overflow: hidden;
+        }
+
+        .section-number {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #FF3B30;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateX(-100px);
+            transition: all 0.8s ease;
+        }
+
+        .section-number.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .section-title {
+            font-size: 4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            line-height: 1;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .section-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .projects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .project-item {
+            padding: 3rem 0;
+            border-bottom: 4px solid #000000;
+            display: grid;
+            grid-template-columns: 100px 1fr 150px;
+            gap: 3rem;
+            align-items: center;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            cursor: pointer;
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+
+        .project-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .project-item:hover {
+            padding-left: 2rem;
+            background: linear-gradient(90deg, #f5f5f5 0%, transparent 100%);
+        }
+
+        .project-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #FF3B30;
+            transition: transform 0.3s ease;
+        }
+
+        .project-item:hover .project-number {
+            transform: scale(1.3) rotate(360deg);
+        }
+
+        .project-info h3 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+            transition: letter-spacing 0.3s ease;
+        }
+
+        .project-item:hover .project-info h3 {
+            letter-spacing: 2px;
+        }
+
+        .project-info p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #666666;
+        }
+
+        .project-arrow {
+            font-size: 3rem;
+            font-weight: 900;
+            text-align: right;
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .project-item:hover .project-arrow {
+            transform: translateX(30px) scale(1.2);
+        }
+
+        /* Skills Grid */
+        .skills-section {
+            padding: 8rem 5%;
+            background: #f5f5f5;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .skill-card {
+            background: #ffffff;
+            border: 4px solid #000000;
+            padding: 2.5rem;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        .skill-card.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            width: 100%;
+            height: 100%;
+            background: #FF3B30;
+            z-index: -1;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .skill-card:hover {
+            transform: translate(-12px, -12px);
+        }
+
+        .skill-card:hover::before {
+            transform: translate(12px, 12px);
+        }
+
+        .skill-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #000000;
+            opacity: 0.25;
+            z-index: 10;
+        }
+
+        .skill-card h3 {
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+            padding-right: 3rem;
+        }
+
+        .skill-card p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #666666;
+            margin-bottom: 0.75rem;
+        }
+
+        .skill-proof {
+            font-size: 0.85rem;
+            color: #FF3B30;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 10rem 5%;
+            background: #000000;
+            color: #ffffff;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .contact-section h2 {
+            font-size: 5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 2rem;
+            letter-spacing: -3px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .contact-section h2.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .contact-section p {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            color: #cccccc;
+            opacity: 0;
+            transition: all 0.8s ease 0.2s;
+        }
+
+        .contact-section p.visible {
+            opacity: 1;
+        }
+
+        .contact-button {
+            display: inline-block;
+            padding: 1.5rem 4rem;
+            background: #FF3B30;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 4px solid #FF3B30;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.8s ease 0.4s;
+        }
+
+        .contact-button.visible {
+            opacity: 1;
+        }
+
+        .contact-button::after {
+            content: '→';
+            position: absolute;
+            right: -50px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            transition: right 0.4s ease;
+        }
+
+        .contact-button:hover::after {
+            right: 1.5rem;
+        }
+
+        .contact-button:hover {
+            background: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+            padding-right: 5rem;
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 5%;
+            background: #000000;
+            color: #ffffff;
+            border-top: 4px solid #FF3B30;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-text {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .social-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            padding: 0.5rem 1rem;
+            border: 2px solid #ffffff;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: #FF3B30;
+            transition: height 0.4s ease;
+            z-index: -1;
+        }
+
+        .social-link:hover::before {
+            height: 100%;
+        }
+
+        .social-link:hover {
+            border-color: #FF3B30;
+            transform: translateY(-5px);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 4rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .project-item {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .cursor-dot, .cursor-outline {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .contact-section h2 {
+                font-size: 3rem;
+            }
+
+            .stats-grid,
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">ABDULAZIZ ALOWAIN</div>
+        <ul class="nav-links">
+            <li><a href="#work">Work</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663107456270/KBLdRbIkbwbtKhGN.pdf" target="_blank" rel="noopener" download="Abdulaziz-Alowain-CV.pdf">CV</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-text">
+            <div class="hero-label">MARKETING STRATEGIST & SYSTEMS ARCHITECT</div>
+            <h1>
+                <span class="word">STRATEGY</span> <span class="word">MEETS</span><br>
+                <span class="word hero-highlight">SYSTEMS</span><br>
+                <span class="word">RESULTS</span> <span class="word">FOLLOW</span>
+            </h1>
+            <p>I connect strategy to simple systems—clean launches, clean data, clear decisions.</p>
+            <a href="#work" class="cta-button">SEE MY WORK</a>
+            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663107456270/KBLdRbIkbwbtKhGN.pdf" class="cv-link" target="_blank" rel="noopener" download="Abdulaziz-Alowain-CV.pdf">Download CV (PDF) • Updated 2025</a>
+        </div>
+        <div class="hero-visual">
+            <div class="visual-block"></div>
+            <div class="visual-block"></div>
+            <div class="visual-block"></div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">58%</div>
+                <div class="stat-label">QUALIFIED LEAD GROWTH</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">≤4h</div>
+                <div class="stat-label">SPEED-TO-LEAD (WAS ~48H)</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">25%</div>
+                <div class="stat-label">LEAD CONVERSION LIFT</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">3</div>
+                <div class="stat-label">EXEC DASHBOARDS BUILT</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="work" class="projects-section">
+        <div class="section-header">
+            <div class="section-number">01 — SELECTED WORK</div>
+            <h2 class="section-title">FEATURED<br>WORK</h2>
+        </div>
+
+        <div class="projects-list">
+            <div class="project-item">
+                <div class="project-number">01</div>
+                <div class="project-info">
+                    <h3>PERFORMANCE MARKETING & GROWTH</h3>
+                    <p>Built a ROAS-driven ad + tracking system; qualified leads up 58% while CPL down 30–40%.</p>
+                </div>
+                <div class="project-arrow">→</div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-number">02</div>
+                <div class="project-info">
+                    <h3>MARKETING AUTOMATION & SYSTEMS</h3>
+                    <p>Automated lead capture, routing, and SLAs; speed-to-lead ≤4h (was ~48h) and lead-to-deal up 25% (pilot).</p>
+                </div>
+                <div class="project-arrow">→</div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-number">03</div>
+                <div class="project-info">
+                    <h3>DATA STRATEGY & REPORTING</h3>
+                    <p>One-page Power BI view (GA4 + ads + CRM); a weekly 90-second read replaced 3 days of manual reports.</p>
+                </div>
+                <div class="project-arrow">→</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section">
+        <div class="section-header">
+            <div class="section-number">02 — EXPERTISE</div>
+            <h2 class="section-title">MY<br>EXPERTISE</h2>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-badge" aria-hidden="true">01</div>
+                <h3>GTM STRATEGY</h3>
+                <p>Clear ICP, positioning, and a 12-month plan tied to budget and KPIs.</p>
+                <div class="skill-proof">58% qualified-lead growth — see Case 01.</div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-badge" aria-hidden="true">02</div>
+                <h3>PERFORMANCE MARKETING</h3>
+                <p>Lean tests on Google/Meta/SEO; shift spend to what actually converts.</p>
+                <div class="skill-proof">30–40% CPL drop; A/B winners in 7 days — see Case 01.</div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-badge" aria-hidden="true">03</div>
+                <h3>MARKETING OPS & AUTOMATION</h3>
+                <p>Form → CRM in seconds: routing, SLAs, and sequences that lift conversion.</p>
+                <div class="skill-proof">≤4h speed-to-lead; +25% lead-to-deal — see Case 02.</div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-badge" aria-hidden="true">04</div>
+                <h3>MEASUREMENT & BI</h3>
+                <p>UTMs that don't break; GA4 + Power BI one-pager leaders actually use.</p>
+                <div class="skill-proof">90-second exec view; UTM governance — see Case 03.</div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-badge" aria-hidden="true">05</div>
+                <h3>CONTENT & SOCIAL</h3>
+                <p>Straightforward copy + creative that earn clicks and build trust.</p>
+                <div class="skill-proof">Weekly test cadence; reusable templates — see Artifacts.</div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-badge" aria-hidden="true">06</div>
+                <h3>BRAND & POSITIONING</h3>
+                <p>Simple story, consistent identity, and offers people remember.</p>
+                <div class="skill-proof">ICP clarity; offer-message fit — see Artifacts.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <h2>LET'S<br>CONNECT</h2>
+        <p>If a systems-first approach is what your team is missing, let's talk.</p>
+        <a href="https://www.linkedin.com/in/abdulaziz-owain/" class="contact-button">VIEW MY LINKEDIN</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-text">© 2025 Abdulaziz Alowain</div>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/abdulaziz-owain/" class="social-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="mailto:abdulaziz.owaien@gmail.com" class="social-link">Email</a>
+                <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663107456270/KBLdRbIkbwbtKhGN.pdf" class="social-link" download="Abdulaziz-Alowain-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Custom cursor
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+
+        window.addEventListener('mousemove', (e) => {
+            cursorDot.style.left = e.clientX + 'px';
+            cursorDot.style.top = e.clientY + 'px';
+            
+            cursorOutline.style.left = e.clientX + 'px';
+            cursorOutline.style.top = e.clientY + 'px';
+        });
+
+        // Hover effect for clickable elements
+        document.querySelectorAll('a, .project-item, .skill-card').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursorOutline.style.width = '60px';
+                cursorOutline.style.height = '60px';
+                cursorOutline.style.marginLeft = '-30px';
+                cursorOutline.style.marginTop = '-30px';
+            });
+            
+            el.addEventListener('mouseleave', () => {
+                cursorOutline.style.width = '40px';
+                cursorOutline.style.height = '40px';
+                cursorOutline.style.marginLeft = '-20px';
+                cursorOutline.style.marginTop = '-20px';
+            });
+        });
+
+        // Scroll reveal animations
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements
+        document.querySelectorAll('.stat-item, .section-number, .section-title, .project-item, .skill-card, .contact-section h2, .contact-section p, .contact-button').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Parallax effect on hero blocks
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const blocks = document.querySelectorAll('.visual-block');
+            
+            blocks.forEach((block, index) => {
+                const speed = (index + 1) * 0.3;
+                block.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
